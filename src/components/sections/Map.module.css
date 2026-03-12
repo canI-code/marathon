@@ -1,0 +1,115 @@
+﻿/* ── Map Section ─────────────────────────────────────── */
+.section {
+  background: var(--color-bg-subtle);
+  padding: var(--spacing-section) 0 0;
+}
+
+.inner {
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-primary);
+  background: rgba(27, 73, 101, 0.08);
+  padding: 6px 16px;
+  border-radius: 999px;
+  margin-bottom: 16px;
+}
+
+.heading {
+  font-size: clamp(1.8rem, 4vw, 2.75rem);
+  font-weight: 700;
+  color: var(--color-text-dark);
+  letter-spacing: -0.03em;
+  margin-bottom: 12px;
+}
+
+.subheading {
+  font-size: 1.05rem;
+  color: var(--color-text-body);
+  line-height: 1.7;
+}
+
+/* Map wrapper */
+.mapWrapper {
+  width: 100%;
+}
+
+.map {
+  width: 100%;
+  height: 500px;
+}
+
+/* Placeholder */
+.placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: 400px;
+  background: linear-gradient(160deg, #0A1A2E 0%, #1B4965 100%);
+  text-align: center;
+  padding: 40px;
+}
+
+.pinIcon {
+  width: 64px;
+  height: 64px;
+  color: #CAA968;
+}
+
+.placeholderTitle {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.placeholderNote {
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.5);
+  max-width: 400px;
+  line-height: 1.6;
+}
+
+.placeholderNote code {
+  background: rgba(255,255,255,0.1);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+}
+
+.directionsLink {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 10px 24px;
+  background: #CAA968;
+  color: #0A1A2E;
+  font-weight: 700;
+  font-size: 0.875rem;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+
+.directionsLink:hover {
+  opacity: 0.85;
+}
+
+@media (max-width: 768px) {
+  .map { height: 360px; }
+  .placeholder { height: 300px; }
+}
+

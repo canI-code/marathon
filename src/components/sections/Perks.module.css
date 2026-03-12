@@ -1,0 +1,188 @@
+/* ── Perks section ──────────────────────────────────────────── */
+.perks {
+  background: #080F1C;
+  padding: 96px 0;
+}
+
+.container {
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+/* ── Header ─────────────────────────────────────────────────── */
+.header {
+  text-align: center;
+  margin-bottom: 56px;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: 16px;
+  padding: 5px 14px;
+  border: 1px solid rgba(202,169,104,0.3);
+  border-radius: 40px;
+}
+
+.heading {
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin-bottom: 14px;
+}
+
+.sub {
+  font-size: 1rem;
+  color: rgba(255,255,255,0.5);
+  max-width: 540px;
+  margin-inline: auto;
+  line-height: 1.65;
+}
+
+/* ── Grid ───────────────────────────────────────────────────── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+/* ── Card ───────────────────────────────────────────────────── */
+.card {
+  position: relative;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+  padding: 24px;
+  cursor: default;
+  overflow: hidden;
+  transition: background 0.25s, border-color 0.25s;
+  will-change: transform;
+}
+
+/* Coloured top accent line */
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--card-accent, #CAA968);
+  border-radius: 16px 16px 0 0;
+}
+
+/* Subtle glow from accent colour */
+.card::after {
+  content: '';
+  position: absolute;
+  top: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 80px;
+  background: var(--card-accent, #CAA968);
+  filter: blur(40px);
+  opacity: 0.07;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.card:hover {
+  background: rgba(255,255,255,0.055);
+  border-color: rgba(255,255,255,0.14);
+}
+
+/* ── Card internals ─────────────────────────────────────────── */
+.cardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.icon {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+/* Badge */
+.badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 4px 10px;
+  border-radius: 40px;
+  white-space: nowrap;
+}
+
+.badge_gold   { background: rgba(202,169,104,0.18); color: #CAA968;  border: 1px solid rgba(202,169,104,0.35); }
+.badge_teal   { background: rgba(77,217,172,0.15);  color: #4DD9AC;  border: 1px solid rgba(77,217,172,0.3);  }
+.badge_blue   { background: rgba(91,158,201,0.15);  color: #5B9EC9;  border: 1px solid rgba(91,158,201,0.3);  }
+.badge_cyan   { background: rgba(56,189,248,0.15);  color: #38BDF8;  border: 1px solid rgba(56,189,248,0.3);  }
+.badge_purple { background: rgba(167,139,250,0.15); color: #A78BFA;  border: 1px solid rgba(167,139,250,0.3); }
+.badge_orange { background: rgba(251,146,60,0.15);  color: #FB923C;  border: 1px solid rgba(251,146,60,0.3);  }
+
+.title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 8px;
+  letter-spacing: -0.01em;
+}
+
+.desc {
+  font-size: 0.83rem;
+  color: rgba(255,255,255,0.45);
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+/* Tags */
+.tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.tag {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 40px;
+  color: rgba(255,255,255,0.55);
+  letter-spacing: 0.03em;
+}
+
+/* Footer note */
+.note {
+  text-align: center;
+  margin-top: 40px;
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.35);
+  line-height: 1.6;
+}
+
+.note strong {
+  color: #FB923C;
+  font-weight: 600;
+}
+
+/* ── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 540px) {
+  .perks { padding: 72px 0; }
+  .grid { grid-template-columns: 1fr; gap: 12px; }
+  .header { margin-bottom: 36px; }
+}

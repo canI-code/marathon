@@ -1,0 +1,378 @@
+﻿/* ── Register Section ────────────────────────────────── */
+.section {
+  background: linear-gradient(160deg, #0A1A2E 0%, #1B4965 100%);
+  padding: var(--spacing-section) 0;
+  position: relative;
+  overflow: hidden;
+}
+.section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 60% at 80% 20%, rgba(202,169,104,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+.inner {
+  max-width: 740px;
+  margin-inline: auto;
+  padding-inline: 24px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Header ─────────────────────────────────────────── */
+.header { text-align: center; margin-bottom: 40px; }
+.eyebrow {
+  display: inline-block; font-size: 0.75rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.14em; color: #CAA968;
+  background: rgba(202,169,104,0.12); padding: 5px 14px;
+  border-radius: 999px; margin-bottom: 14px;
+}
+.heading {
+  font-size: clamp(1.6rem, 3.5vw, 2.4rem); font-weight: 700;
+  color: #fff; letter-spacing: -0.03em; margin-bottom: 12px;
+}
+.subheading { color: rgba(255,255,255,0.65); font-size: 1.05rem; }
+
+/* ── Main card ─────────────────────────────────────── */
+.card {
+  background: #0C1E30;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 24px 80px rgba(0,0,0,0.55), 0 0 0 1px rgba(202,169,104,0.12);
+}
+
+/* ── Step bar ───────────────────────────────────────── */
+.stepBar {
+  display: flex; align-items: center;
+  padding: 28px 32px 24px;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.stepItem { display: flex; align-items: center; gap: 10px; flex: 1; }
+.stepItem:last-child { flex: 0; }
+.stepCircle {
+  width: 32px; height: 32px; border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.15);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.8rem; font-weight: 700; color: rgba(255,255,255,0.35);
+  flex-shrink: 0; transition: all 0.25s;
+}
+.stepActive .stepCircle { border-color: #CAA968; background: #CAA968; color: #0A1A2E; }
+.stepDone .stepCircle { border-color: #22c55e; background: #22c55e; color: #fff; }
+.stepCheck { width: 18px; height: 18px; color: #fff; }
+.stepLabel {
+  font-size: 0.8rem; font-weight: 600; color: rgba(255,255,255,0.35);
+  white-space: nowrap; transition: color 0.25s;
+}
+.stepActive .stepLabel, .stepDone .stepLabel { color: rgba(255,255,255,0.9); }
+.stepLine {
+  flex: 1; height: 2px; background: rgba(255,255,255,0.08);
+  margin: 0 10px; border-radius: 1px; transition: background 0.25s;
+}
+.stepLineDone { background: #22c55e; }
+
+/* ── Step content ───────────────────────────────────── */
+.stepContent { padding: 36px 32px; min-height: 340px; }
+.stepTitle {
+  font-size: 1.05rem; font-weight: 700; color: rgba(255,255,255,0.9);
+  margin-bottom: 22px; letter-spacing: -0.02em;
+}
+
+/* ── Step 0: Race cards ──────────────────────────────── */
+.raceCards { display: flex; flex-direction: column; gap: 14px; }
+.raceCard {
+  display: flex; align-items: center; gap: 16px;
+  padding: 0 20px 18px 0;
+  background: rgba(255,255,255,0.04); border: 1.5px solid rgba(255,255,255,0.08);
+  border-radius: 16px; cursor: pointer; text-align: left;
+  transition: all 0.2s; position: relative; width: 100%; overflow: hidden;
+}
+.raceCard:hover { border-color: rgba(202,169,104,0.4); background: rgba(202,169,104,0.05); }
+.raceCardSelected {
+  border-color: var(--rc, #CAA968); background: rgba(202,169,104,0.07);
+  box-shadow: 0 0 0 3px rgba(202,169,104,0.12);
+}
+.raceAccentBar {
+  width: 5px; align-self: stretch; background: var(--rc, #CAA968);
+  border-radius: 4px 0 0 4px; flex-shrink: 0;
+}
+.raceEmoji { font-size: 2.2rem; line-height: 1; flex-shrink: 0; padding-top: 18px; }
+.raceInfo { display: flex; flex-direction: column; gap: 2px; flex: 1; padding-top: 18px; }
+.raceDist { font-size: 1.3rem; font-weight: 800; color: #fff; letter-spacing: -0.04em; }
+.raceName { font-size: 0.85rem; color: rgba(255,255,255,0.55); font-weight: 500; }
+.raceRight {
+  display: flex; flex-direction: column; align-items: flex-end;
+  gap: 5px; padding-top: 18px; flex-shrink: 0;
+}
+.racePrice { font-size: 1rem; font-weight: 700; color: #CAA968; }
+.raceBadge {
+  font-size: 0.65rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.06em; color: #0A1A2E; background: #CAA968;
+  border-radius: 999px; padding: 2px 8px;
+}
+.raceCheck {
+  width: 24px; height: 24px; color: #22c55e;
+  margin-left: 6px; flex-shrink: 0; padding-top: 18px; align-self: flex-start;
+}
+.raceNote {
+  margin-top: 16px; font-size: 0.8rem;
+  color: rgba(255,255,255,0.4); text-align: center; line-height: 1.5;
+}
+
+/* ── Step 1: Details ────────────────────────────────── */
+.formGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+/* Label-above field group (no floating label) */
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.fieldLabel {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: rgba(255,255,255,0.55);
+  letter-spacing: 0.03em;
+}
+.req { color: #CAA968; }
+
+.input {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1.5px solid rgba(255,255,255,0.1);
+  border-radius: 10px;
+  font-size: 0.92rem;
+  font-family: inherit;
+  color: #fff;
+  background: rgba(255,255,255,0.06);
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+  box-sizing: border-box;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.input:focus {
+  border-color: #CAA968;
+  box-shadow: 0 0 0 3px rgba(202,169,104,0.15);
+}
+.input::placeholder { color: rgba(255,255,255,0.25); }
+
+.select { cursor: pointer; }
+.select option { background: #0C1E30; color: #fff; }
+
+.inputHint {
+  font-size: 0.73rem;
+  color: rgba(255,255,255,0.3);
+  line-height: 1.4;
+  margin: 0;
+}
+
+/* ── Step 2: T-Shirt ───────────────────────────────── */
+.sizeNote {
+  font-size: 0.88rem;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 24px;
+}
+.sizeGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.sizeBtn {
+  padding: 12px 22px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  font-family: inherit;
+  color: rgba(255,255,255,0.65);
+  background: rgba(255,255,255,0.05);
+  border: 1.5px solid rgba(255,255,255,0.12);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.18s;
+  min-width: 64px;
+}
+.sizeBtn:hover {
+  border-color: rgba(202,169,104,0.5);
+  color: #CAA968;
+  background: rgba(202,169,104,0.06);
+}
+.sizeBtnSel {
+  border-color: #CAA968;
+  background: #CAA968;
+  color: #0A1A2E;
+}
+.sizeBtnSel:hover {
+  background: #CAA968;
+  color: #0A1A2E;
+}
+.sizeHint {
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.3);
+  line-height: 1.6;
+  letter-spacing: 0.01em;
+}
+
+/* ── Step 3: Review & Confirm ───────────────────────── */
+.reviewCard {
+  border-radius: 16px; overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.08);
+  margin-bottom: 20px;
+  background: rgba(255,255,255,0.03);
+}
+.reviewRace {
+  display: flex; align-items: center; gap: 16px;
+  padding: 16px 20px;
+  background: rgba(27,73,101,0.5);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.reviewRaceEmoji { font-size: 1.5rem; line-height: 1; flex-shrink: 0; }
+.reviewRace > div { display: flex; flex-direction: column; flex: 1; gap: 2px; }
+.reviewRace strong { font-size: 1rem; font-weight: 800; letter-spacing: -0.03em; color: #fff; }
+.reviewRace span { font-size: 0.82rem; color: rgba(255,255,255,0.65); }
+.reviewPrice { font-size: 1.2rem; font-weight: 800; color: #CAA968; flex-shrink: 0; }
+.reviewGrid { display: grid; grid-template-columns: 1fr 1fr; }
+.reviewRow {
+  display: flex; flex-direction: column; gap: 2px;
+  padding: 12px 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  border-right: 1px solid rgba(255,255,255,0.05);
+}
+.reviewRow:nth-child(even) { border-right: none; }
+.reviewLabel {
+  font-size: 0.68rem; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.06em; color: rgba(255,255,255,0.35);
+}
+.reviewValue { font-size: 0.88rem; font-weight: 600; color: rgba(255,255,255,0.9); word-break: break-all; }
+
+/* Payment section */
+.paySection {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
+  padding: 18px 20px;
+  background: rgba(202,169,104,0.06);
+  border: 1.5px solid rgba(202,169,104,0.22);
+  border-radius: 14px;
+  margin-bottom: 4px;
+}
+.paySectionHead { display: flex; align-items: flex-start; gap: 14px; flex: 1; }
+.paySectionIcon { font-size: 1.8rem; line-height: 1; flex-shrink: 0; }
+.paySectionHead strong {
+  display: block; font-size: 0.88rem; font-weight: 700;
+  color: rgba(255,255,255,0.9); margin-bottom: 4px;
+}
+.paySectionHead p {
+  font-size: 0.78rem; color: rgba(255,255,255,0.5); line-height: 1.5; margin: 0;
+}
+.payFormBtn {
+  flex-shrink: 0; display: inline-block; padding: 10px 18px;
+  background: #CAA968; color: #0A1A2E; font-size: 0.82rem; font-weight: 700;
+  font-family: inherit; border-radius: 10px; text-decoration: none;
+  transition: opacity 0.15s, transform 0.15s; white-space: nowrap; align-self: center;
+}
+.payFormBtn:hover { opacity: 0.88; transform: scale(1.02); }
+
+/* Consent */
+.checkboxLabel {
+  display: flex; align-items: flex-start; gap: 12px; margin-top: 18px;
+  font-size: 0.85rem; color: rgba(255,255,255,0.6); line-height: 1.55; cursor: pointer;
+}
+.checkbox {
+  width: 18px; height: 18px; margin-top: 2px;
+  flex-shrink: 0; accent-color: #CAA968; cursor: pointer;
+}
+.termsLink { color: #CAA968; font-weight: 600; text-decoration: underline; }
+
+/* ── Step 4: Success ────────────────────────────────── */
+.success {
+  display: flex; flex-direction: column; align-items: center;
+  text-align: center; padding: 16px 0 8px; gap: 16px;
+}
+.successIcon {
+  font-size: 5rem; line-height: 1;
+  animation: pop 0.5s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+@keyframes pop {
+  from { transform: scale(0); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+.successHeading { font-size: 1.75rem; font-weight: 800; color: #fff; letter-spacing: -0.04em; }
+.successText { font-size: 0.95rem; color: rgba(255,255,255,0.6); max-width: 420px; line-height: 1.6; }
+.successDetails {
+  display: flex; flex-direction: column; width: 100%; max-width: 380px;
+  background: rgba(202,169,104,0.07); border: 1px solid rgba(202,169,104,0.2);
+  border-radius: 12px; overflow: hidden;
+}
+.successRow {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 18px; border-bottom: 1px solid rgba(202,169,104,0.12);
+  font-size: 0.88rem; color: rgba(255,255,255,0.55);
+}
+.successRow:last-child { border-bottom: none; }
+.successRow strong {
+  color: #CAA968; font-weight: 700; word-break: break-all;
+  max-width: 65%; text-align: right;
+}
+.successBib {
+  background: rgba(202,169,104,0.1); border-radius: 999px;
+  padding: 10px 28px; font-size: 0.9rem; font-weight: 600; color: #CAA968;
+}
+.resetBtn {
+  background: none; border: 1.5px solid rgba(255,255,255,0.15); border-radius: 10px;
+  padding: 10px 24px; font-size: 0.875rem; font-weight: 600;
+  color: rgba(255,255,255,0.55); cursor: pointer; font-family: inherit;
+  transition: border-color 0.2s, color 0.2s;
+}
+.resetBtn:hover { border-color: #CAA968; color: #CAA968; }
+
+/* ── Navigation buttons ─────────────────────────────── */
+.navBtns {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20px 32px 28px; border-top: 1px solid rgba(255,255,255,0.07); gap: 12px;
+}
+.btnBack {
+  display: flex; align-items: center; gap: 6px; padding: 12px 22px;
+  background: rgba(255,255,255,0.05); border: 1.5px solid rgba(255,255,255,0.1);
+  border-radius: 12px; font-size: 0.9rem; font-weight: 600; font-family: inherit;
+  color: rgba(255,255,255,0.6); cursor: pointer; transition: all 0.2s;
+}
+.btnBack:hover { border-color: rgba(255,255,255,0.3); color: #fff; }
+.btnNext {
+  display: flex; align-items: center; gap: 6px; padding: 12px 28px;
+  background: #CAA968; border: none; border-radius: 12px;
+  font-size: 0.9rem; font-weight: 700; font-family: inherit;
+  color: #0A1A2E; cursor: pointer; transition: opacity 0.2s, transform 0.15s;
+}
+.btnNext:hover { opacity: 0.9; transform: scale(1.02); }
+.btnSubmit {
+  display: flex; align-items: center; gap: 8px; padding: 13px 28px;
+  background: linear-gradient(135deg, #22c55e, #16a34a); border: none;
+  border-radius: 12px; font-size: 0.9rem; font-weight: 700; font-family: inherit;
+  color: #fff; cursor: pointer; transition: opacity 0.2s, transform 0.15s;
+  min-width: 220px; justify-content: center;
+}
+.btnSubmit:hover:not(:disabled) { opacity: 0.92; transform: scale(1.02); }
+.btnSubmit:disabled { opacity: 0.5; cursor: not-allowed; }
+.btnIcon { width: 18px; height: 18px; }
+.spinner {
+  display: inline-block; width: 18px; height: 18px;
+  border: 2.5px solid rgba(255,255,255,0.35); border-top-color: #fff;
+  border-radius: 50%; animation: spin 0.7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Responsive ─────────────────────────────────────── */
+@media (max-width: 640px) {
+  .stepBar     { padding: 20px 20px 16px; }
+  .stepLabel   { display: none; }
+  .stepContent { padding: 28px 20px; }
+  .navBtns     { padding: 16px 20px 24px; }
+  .formGrid    { grid-template-columns: 1fr; }
+  .reviewGrid  { grid-template-columns: 1fr; }
+  .reviewRow   { border-right: none; }
+  .paySection  { flex-direction: column; }
+  .payFormBtn  { align-self: flex-start; }
+}
