@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://atalrun.pages.dev/sitemap.xml
